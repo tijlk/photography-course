@@ -36,3 +36,4 @@
 - Canon manual codes found on cam.start.canon: C004 R6, C012 R6 Mark II, C013 R8, C017 R5 Mark II, C018 R1, C021 R50 V, C022 R6 Mark III, C023 R6 V, C026 R8 Mark II.
 - Kit arrived (2026-11-30): R6 Mark II **new**, RF 24-105 f/4L **new**, RF 100-400 **used** (the only second-hand item). Lesson 0006 = first-day checklist (`assets/checklist.js`, a reusable tickable list). It asks for the quiz result plus the learner's measured handheld limit at 400 mm.
 - R6 Mark II specifics (manual C012): "Display simulation" (not "Exposure simulation"); animal detection covers dogs, cats, birds and horses; the lens IS switch combines lens + body IS.
+- Learner decision (2026-11-30): **C-RAW + JPEG by default; standard RAW for night sky** (heavy shadow lifting/stacking). Suggest a custom mode (C1–C3) for night settings in the night-sky lesson. Firmware checked: 1.7.0 (current per Wikipedia, released 13 May 2026).
