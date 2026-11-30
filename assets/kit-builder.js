@@ -40,8 +40,20 @@
   function build(root) {
     var data = JSON.parse(document.getElementById(root.getAttribute("data-kit")).textContent);
     var cur = root.getAttribute("data-currency") || "";
-    var key = "kit-builder:" + location.pathname + ":" + root.getAttribute("data-kit");
-    var saved = store(key) || {};
+    var page = location.pathname.split("/").pop() || "index.html";
+    var key = "kit-builder:v2:" + page + ":" + root.getAttribute("data-kit");
+    var saved = store(key);
+    if (!saved) {
+      // Recover state saved under the older path-based key (it changed on republish).
+      try {
+        for (var i = 0; i < localStorage.length && !saved; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("kit-builder:") === 0 && k.indexOf("kit-builder:v2:") !== 0 && k.indexOf(page) !== -1) saved = store(k);
+        }
+      } catch (e) { /* storage unavailable */ }
+      if (saved) store(key, saved);
+    }
+    saved = saved || {};
     var state = {
       body: saved.body || data.bodies[0].id,
       lenses: saved.lenses || {},     // id -> true

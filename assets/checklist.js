@@ -8,19 +8,39 @@
     </script>
     <script src="../assets/checklist.js" defer></script>
 
-  Ticks are kept in localStorage when available (wrapped in try/catch), so the
-  page still works without storage.
+  Ticks are kept in localStorage when available (wrapped in try/catch), keyed by
+  the page's file name so they survive republishing; ticks saved under older
+  path-based keys are merged in once. The page still works without storage.
 */
 (function () {
   "use strict";
   function load(key) { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } }
+  // Stable key: the page's file name, not its full path. The full path can
+  // change when the course is republished, which used to orphan saved ticks.
+  function pageName() { return (location.pathname.split("/").pop() || "index.html"); }
+  // Recover ticks saved under older, path-based keys for the same list.
+  function migrate(key, listId) {
+    var merged = load(key), found = false;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k !== key && k.indexOf("checklist:") === 0 && k.slice(-(listId.length + 1)) === ":" + listId &&
+            k.indexOf(pageName()) !== -1) {
+          var old = load(k);
+          Object.keys(old).forEach(function (id) { if (old[id]) { merged[id] = true; found = true; } });
+        }
+      }
+    } catch (e) { /* storage unavailable */ }
+    if (found) save(key, merged);
+    return merged;
+  }
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* ignore */ } }
 
   function build(root) {
     var id = root.getAttribute("data-list");
     var data = JSON.parse(document.getElementById(id).textContent);
-    var key = "checklist:" + location.pathname + ":" + id;
-    var done = load(key);
+    var key = "checklist:v2:" + pageName() + ":" + id;
+    var done = migrate(key, id);
     var total = 0;
     data.forEach(function (sec) { total += sec.items.length; });
 
