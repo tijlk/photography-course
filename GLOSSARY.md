@@ -26,7 +26,7 @@ _Avoid_: EV shift, exposure bias
 
 **Exposure simulation**:
 The viewfinder setting that makes the EVF image follow your exposure settings. With it off, the view stays at standard brightness.
-_Avoid_: live exposure preview (fine as a description, but use the one term)
+_Avoid_: live exposure preview (fine as a description, but use the one term). On the R6 Mark II, Canon's menu calls it **Display simulation** (choose Exposure+DOF or Exposure).
 
 **White balance**:
 The camera setting, in kelvin, that removes the colour cast of the light. Light lower in kelvin than the setting looks warmer (orange); light higher in kelvin looks cooler (blue).

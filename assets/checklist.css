@@ -1,0 +1,47 @@
+/* Styles for assets/checklist.js. Builds on the tokens in course.css. */
+
+.checklist { margin: 1rem 0 2rem; }
+.cl-progress {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  padding: 0.5rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+  z-index: 1;
+}
+.cl-bar { flex: 0 0 8rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.cl-bar span { display: block; height: 100%; background: var(--accent); transition: width 0.2s; }
+.cl-title { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 0.4rem; font-weight: 600; }
+.cl-list { list-style: none; padding: 0; margin: 0; }
+.cl-list li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cl-list input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+.cl-list input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cl-list label { cursor: pointer; min-width: 0; }
+.cl-text { display: block; }
+.cl-note { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.15rem; }
+.cl-list li.is-done .cl-text { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--rule); }
+
+@media (prefers-reduced-motion: reduce) { .cl-bar span { transition: none; } }
+@media print {
+  .cl-progress { position: static; }
+  .cl-list li { break-inside: avoid; }
+}
