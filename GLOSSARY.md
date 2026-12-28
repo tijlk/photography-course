@@ -61,15 +61,23 @@ The file as the camera or phone first wrote it (RAW, in-camera JPEG, or phone HE
 _Avoid_: source, master, raw (for non-RAW originals)
 
 **Archive**:
-The cloud folder that holds all camera Originals, one folder per trip or date. Phone photos are not part of it.
-_Avoid_: backup, storage, dump
+The cloud folder the Darkroom works from (`Originals` on OneDrive), with a folder per year, then per month. A trip is a collection in the Darkroom, not a folder. It permanently holds all camera Originals, plus Phone copies for trips and events.
+_Avoid_: backup, storage, Dump (that's the folder before import), "archive" for hiding a photo in Google Photos
+
+**Dump**:
+The folder where downloaded phone photos wait to be imported. The import moves them into the Archive and renames them, so the Dump is empty afterwards. Memory cards skip it.
+_Avoid_: inbox, import folder, Archive
+
+**Phone copy**:
+A phone photo downloaded from the Library and imported into the Archive (via the Dump) so it can be selected and edited alongside the camera photos of the same trip or event. The phone's own photo stays in the Library, so rejected Phone copies can be deleted.
+_Avoid_: import, duplicate, Original (that stays in the Library)
 
 **Darkroom**:
-The desktop RAW editor (Lightroom or darktable). It reads only from the Archive.
+The desktop photo program where photos are selected and edited, from camera and phones alike. It reads only from the Archive. In this course it's Lightroom Classic, not the newer cloud-based Lightroom.
 _Avoid_: editor (ambiguous with in-app phone editing), catalog
 
 **Edit**:
-A finished photo exported from the Darkroom. It lives only in the Library and is never fed back into the Darkroom.
+A finished photo exported from the Darkroom. It lives in the Library, in a Best-of album, and is never fed back into the Archive or the Darkroom.
 _Avoid_: export (that's the action, not the thing), version, copy
 
 **Outbox**:
@@ -77,8 +85,12 @@ The temporary folder an Edit lands in on export, emptied once its contents are i
 _Avoid_: export folder, staging
 
 **Library**:
-The single home of all finished photos (phone photos, edited in place, plus Edits), where people are found and albums made. In this course it's Google Photos.
+The one account that holds all phone photos (from both phones) and all Edits, where people are found and albums made. Its timeline is mixed; the Best-of albums hold the finished selection. In this course it's Google Photos.
 _Avoid_: archive, collection, cloud
+
+**Best-of album**:
+An album in the Library with only finished photos: Edits and good everyday phone photos. There's one per trip or event and one per year.
+_Avoid_: favourites, portfolio, final folder
 
 ## Files
 

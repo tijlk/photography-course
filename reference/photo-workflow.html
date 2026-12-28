@@ -11,6 +11,8 @@
   .flow .box.lib { fill: var(--accent-soft); stroke: var(--accent); }
   .flow .box.arc { stroke: var(--fg); }
   .flow .box.temp { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 2 4; }
+  .flow .box.best { stroke: var(--accent); }
+  .tree { font-size: 0.85rem; line-height: 1.5; overflow-x: auto; }
   .flow .title { font: 600 15px var(--sans); fill: var(--fg); }
   .flow .sub { font: 12px var(--sans); fill: var(--muted); }
   .flow .lbl { font: italic 12px var(--serif); fill: var(--muted); }
@@ -33,11 +35,11 @@
 <nav class="crumbs"><a href="../index.html">Photography course</a> · Reference</nav>
 
 <h1>Photo workflow</h1>
-<p class="subtitle">Phone and camera photos in one Library, flowing one way only.</p>
+<p class="subtitle">Camera and both phones, selected on the laptop, finished in one Library.</p>
 
-<svg class="flow" viewBox="0 0 600 600" role="img" aria-labelledby="flow-title flow-desc">
+<svg class="flow" viewBox="0 0 600 632" role="img" aria-labelledby="flow-title flow-desc">
   <title id="flow-title">Photo workflow diagram</title>
-  <desc id="flow-desc">Camera Originals go to the Archive on OneDrive, are edited in the Darkroom, exported to the Outbox and uploaded to the Library in Google Photos at original quality. Phone photos upload straight to the Library and are edited there. During the trip, a few camera JPEGs reach the Library via the phone; they are collected in a temporary album and deleted once their Edits are uploaded, so no moment appears twice.</desc>
+  <desc id="flow-desc">Lightroom Classic copies the camera Originals from the memory cards into the Archive on OneDrive. Photos from both iPhones upload automatically to the Library in Google Photos. For a trip or event, the phone photos from those dates are downloaded from the Library into the Dump, and Lightroom Classic moves them into the Archive as Phone copies. Everything from the trip is selected and edited in the Darkroom, exported to the Outbox and uploaded to a Best-of album inside the Library. Everyday phone photos stay in the Library, and the good ones are added to a Best-of album there. During the trip, a few camera JPEGs reach the Library via the phone; they are collected in a temporary album and deleted once the Edits are uploaded.</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
     <marker id="ah-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head acc" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -50,45 +52,62 @@
   <text class="sub" x="130" y="62" text-anchor="middle">R6 Mark II · RAW + JPEG</text>
 
   <rect class="box" x="370" y="20" width="200" height="56" rx="8"/>
-  <text class="title" x="470" y="44" text-anchor="middle">Phone</text>
-  <text class="sub" x="470" y="62" text-anchor="middle">iPhone · HEIC</text>
+  <text class="title" x="470" y="44" text-anchor="middle">Phones</text>
+  <text class="sub" x="470" y="62" text-anchor="middle">iPhone 1 + iPhone 2</text>
 
   <!-- Archive -->
   <rect class="box arc" x="30" y="130" width="200" height="74" rx="8"/>
   <text class="title" x="130" y="154" text-anchor="middle">Archive</text>
-  <text class="sub" x="130" y="172" text-anchor="middle">OneDrive · Originals</text>
-  <text class="sub" x="130" y="190" text-anchor="middle">camera only · per trip/date</text>
+  <text class="sub" x="130" y="172" text-anchor="middle">OneDrive · Originals/year/month</text>
+  <text class="sub" x="130" y="190" text-anchor="middle">camera Originals + Phone copies</text>
 
   <!-- Darkroom -->
   <rect class="box" x="30" y="258" width="200" height="56" rx="8"/>
   <text class="title" x="130" y="282" text-anchor="middle">Darkroom</text>
-  <text class="sub" x="130" y="300" text-anchor="middle">Lightroom or darktable</text>
+  <text class="sub" x="130" y="300" text-anchor="middle">Lightroom Classic · select, edit</text>
 
   <!-- Outbox -->
   <rect class="box" x="30" y="368" width="200" height="56" rx="8"/>
   <text class="title" x="130" y="392" text-anchor="middle">Outbox</text>
   <text class="sub" x="130" y="410" text-anchor="middle">temporary · emptied after upload</text>
 
-  <!-- Library -->
-  <rect class="box lib" x="30" y="480" width="540" height="108" rx="10"/>
-  <text class="title" x="300" y="510" text-anchor="middle">Library · Google Photos</text>
-  <text class="sub" x="300" y="532" text-anchor="middle">every finished photo: phone photos + camera Edits</text>
-  <text class="sub" x="300" y="552" text-anchor="middle">phone photos edited here, in the Google Photos editor (never the Darkroom)</text>
-  <text class="sub" x="300" y="572" text-anchor="middle">people search · albums · one timeline · backup quality: Original</text>
+  <!-- Library, with the Best-of albums inside it -->
+  <rect class="box lib" x="15" y="480" width="570" height="140" rx="10"/>
+  <text class="title" x="415" y="512" text-anchor="middle">Library · Google Photos</text>
+  <text class="sub" x="415" y="534" text-anchor="middle">all phone photos + all Edits</text>
+  <text class="sub" x="415" y="552" text-anchor="middle">people search · one timeline</text>
+  <text class="sub" x="415" y="570" text-anchor="middle">backup quality: Original</text>
+  <rect class="box best" x="30" y="496" width="200" height="74" rx="8"/>
+  <text class="title" x="130" y="520" text-anchor="middle">Best-of albums</text>
+  <text class="sub" x="130" y="538" text-anchor="middle">one per trip, one per year</text>
+  <text class="sub" x="130" y="556" text-anchor="middle">finished photos only</text>
+  <text class="sub" x="300" y="600" text-anchor="middle">everyday phone photos: edit here if needed, add the good ones to Best-of</text>
 
-  <!-- Main camera flow -->
+  <!-- Main flow -->
   <path class="arrow" d="M130 76 V128" marker-end="url(#ah)"/>
-  <text class="lbl" x="140" y="108">copy cards after the trip</text>
+  <text class="lbl" x="140" y="108">import cards (Copy)</text>
   <path class="arrow" d="M130 204 V256" marker-end="url(#ah)"/>
-  <text class="lbl" x="140" y="236">only the picks</text>
+  <text class="lbl" x="140" y="236">one collection per trip</text>
   <path class="arrow" d="M130 314 V366" marker-end="url(#ah)"/>
-  <text class="lbl" x="140" y="346">export Edit (keeps capture time)</text>
-  <path class="arrow" d="M130 424 V478" marker-end="url(#ah)"/>
+  <text class="lbl" x="140" y="346">export the Edits</text>
+  <path class="arrow" d="M130 424 V494" marker-end="url(#ah)"/>
   <text class="lbl" x="140" y="456">upload</text>
 
-  <!-- Phone straight to Library -->
+  <!-- Phones straight to Library -->
   <path class="arrow" d="M520 76 V478" marker-end="url(#ah)"/>
   <text class="lbl" x="528" y="260" transform="rotate(90 528 260)" text-anchor="middle">phone photos: auto-upload</text>
+
+  <!-- Trip or event: phone photos from the Library, via the Dump, to the Archive -->
+  <rect class="box" x="295" y="139" width="165" height="56" rx="8"/>
+  <text class="title" x="377" y="163" text-anchor="middle">Dump</text>
+  <text class="sub" x="377" y="181" text-anchor="middle">empty after each import</text>
+  <path class="arrow dash" d="M262 480 V290 H377 V197" marker-end="url(#ah-acc)"/>
+  <path class="arrow dash" d="M295 167 H232" marker-end="url(#ah-acc)"/>
+  <text class="lbl" x="264" y="135" text-anchor="middle">import</text>
+  <text class="lbl" x="264" y="150" text-anchor="middle">(Move)</text>
+  <text class="lbl acc" x="274" y="312">per trip or event:</text>
+  <text class="lbl acc" x="274" y="329">download phone photos</text>
+  <text class="lbl acc" x="274" y="346">from those dates</text>
 
   <!-- Trip: camera JPEGs via Camera Connect to the phone (temporary) -->
   <path class="arrow temp" d="M230 40 H368" marker-end="url(#ah-mut)"/>
@@ -96,45 +115,113 @@
   <text class="lbl" x="299" y="56" text-anchor="middle">(Camera Connect)</text>
 
   <!-- Trip JPEGs: temporary album, deleted after the Edits are uploaded -->
-  <rect class="box temp" x="290" y="380" width="210" height="62" rx="8"/>
-  <text class="title" x="395" y="402" text-anchor="middle">Album "Trip – temporary"</text>
-  <text class="sub" x="395" y="419" text-anchor="middle">camera JPEGs sent to the phone</text>
-  <text class="sub" x="395" y="434" text-anchor="middle">delete all once the Edits are in</text>
-  <path class="arrow temp" d="M505 76 V411 H502" marker-end="url(#ah-mut)"/>
+  <rect class="box temp" x="290" y="380" width="200" height="62" rx="8"/>
+  <text class="title" x="390" y="402" text-anchor="middle">Album "Trip – temporary"</text>
+  <text class="sub" x="390" y="419" text-anchor="middle">camera JPEGs sent to the phone</text>
+  <text class="sub" x="390" y="434" text-anchor="middle">delete all once the Edits are in</text>
+  <path class="arrow temp" d="M505 76 V411 H492" marker-end="url(#ah-mut)"/>
   <text class="lbl" x="495" y="240" transform="rotate(90 495 240)" text-anchor="middle">camera JPEGs: auto-upload</text>
-  <path class="arrow temp" d="M395 442 V478" marker-end="url(#ah-mut)"/>
-  <text class="lbl" x="403" y="465">an album inside the Library</text>
+  <path class="arrow temp" d="M390 442 V478" marker-end="url(#ah-mut)"/>
+  <text class="lbl" x="398" y="465">inside the Library</text>
 </svg>
 
 <div class="legend">
-  <span>one-way flow</span>
+  <span>main flow</span>
+  <span class="l-dash">per trip or event</span>
   <span class="l-temp">temporary, during the trip</span>
 </div>
 
-<h2>The rules</h2>
+<h2>The folders</h2>
+<pre class="tree">OneDrive/Lightroom/
+  Dump/          phone photos waiting to be imported
+  Originals/     the Archive, filled only by Lightroom Classic
+    2027/
+      07/
+      08/</pre>
+<p>The folders follow the date; a trip is a <strong>collection</strong> in Lightroom Classic. A collection can span several months without moving any files.</p>
+
+<h2>After a trip or event</h2>
 <ol>
-  <li><strong>The Library is home.</strong> Every finished photo ends up in Google Photos, where people are found and albums are made. Backup quality stays on <em>Original quality</em> ("back up with no change to quality"), not <em>Storage saver</em>, which compresses photos to 16 MP.</li>
-  <li><strong>Phone photos never leave the Library.</strong> They are edited only in Google Photos' own editor. The Darkroom is for camera RAW files only.</li>
-  <li><strong>The Archive holds camera Originals only</strong> (RAW + in-camera JPEG), one folder per trip or date. The Darkroom reads only from there and is never connected to Google Photos.</li>
-  <li><strong>Edits flow one way:</strong> Darkroom → Outbox → Library. Upload only the picks, then empty the Outbox. An Edit never goes back into the Archive or the Darkroom.</li>
-  <li><strong>Trip JPEGs are temporary:</strong> camera JPEGs sent to the phone also get backed up to the Library, so after the trip the same moment would appear twice (JPEG + Edit). Each evening, add the JPEGs you sent to the album <em>"Trip – temporary"</em>. After the trip, once the Edits are uploaded, open that album, select all and delete. One manual step. Check on the first evening whether the received JPEGs keep the camera's capture time, and whether deleting in Google Photos also deletes from the iPhone.</li>
-  <li><strong>One clock:</strong> set the camera's date, time and time zone to match your phone before each trip, and when you change time zone. Exports keep their capture time.</li>
+  <li><strong>Import the memory cards</strong> straight into the Archive (settings below, method <em>Copy</em>). They don't go through the Dump.</li>
+  <li><strong>Download the phone photos.</strong> In Google Photos on the laptop, put the photos from those dates (both phones, no videos, no camera JPEGs) in an album "Rockies – download", choose <em>Download all</em>, and unpack them into the Dump. Then delete that album; the photos stay in the Library.</li>
+  <li><strong>Import the Dump</strong> into the Archive (method <em>Move</em>). The Dump should now be empty.</li>
+  <li><strong>Make a collection</strong> "Rockies 2027" with all the photos from the trip, sorted by capture time, so all three cameras' shots of a moment sit together.</li>
+  <li><strong>Select:</strong> flag the rejects first, then compare similar shots side by side, then give stars to the best.</li>
+  <li><strong>Edit</strong> the keepers and export them to the Outbox.</li>
+  <li><strong>Upload</strong> them to the album "Rockies 2027 – best of", then empty the Outbox.</li>
+  <li><strong>Clean up:</strong> delete the rejected <em>Phone copies</em>. Filter on rejected <em>and</em> on the iPhones as camera, because camera Originals sit in the same folders and are never deleted. Check first that the photos are still in the Library. Then delete everything in "Trip – temporary".</li>
 </ol>
 
-<p class="meta">A tip from a working photographer: decide per trip or event whether it's mainly a camera or mainly a phone occasion. Editing in Google Photos takes seconds; in the Darkroom, minutes per photo.</p>
+<h2>Import settings in Lightroom Classic</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>Memory card</th><th>Dump</th></tr></thead>
+  <tbody>
+    <tr><td>Method (top of the window)</td><td>Copy</td><td>Move</td></tr>
+    <tr><td>File Renaming</td><td colspan="2">Rename Files, with a template: date + time + original name, e.g. <code>20270728-143205_IMG_0234</code></td></tr>
+    <tr><td>Destination</td><td colspan="2"><code>Originals</code>, organized by date, format year/month</td></tr>
+    <tr><td>File Handling</td><td colspan="2">Don't Import Suspected Duplicates: on. Build Smart Previews: on, to edit while the files are only in OneDrive.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Don't use <em>Add</em> for the Dump: it leaves the files there, without renaming them.</p>
+
+<h2>Everyday phone photos</h2>
+<p>They skip the Darkroom. Browse them on the laptop at photos.google.com, edit there if needed, and add the good ones to "Best of 2027". A photo can be in several albums without being duplicated.</p>
+
+<h2>The rules</h2>
+<ol>
+  <li><strong>The Library is home.</strong> All phone photos and all Edits are in one Google Photos account. The second iPhone's photos arrive through partner sharing, <em>saved</em> to that account. Backup quality stays on <em>Original quality</em>, not <em>Storage saver</em>.</li>
+  <li><strong>The Best-of albums are the finished collection.</strong> The timeline stays mixed; the albums don't. If a phone photo has an Edit, only the Edit goes in the album.</li>
+  <li><strong>The Darkroom reads only from the Archive,</strong> never directly from Google Photos. The Dump is only a stop on the way in.</li>
+  <li><strong>No circles.</strong> An Edit never goes back into the Archive. Download a trip's phone photos <em>before</em> uploading its Edits. If you download again later, leave the Edits out.</li>
+  <li><strong>One editor per photo.</strong> A phone photo is edited either in Google Photos or in the Darkroom, not both.</li>
+  <li><strong>Trip JPEGs are temporary.</strong> Camera JPEGs sent to the phone also land in the Library, so the same moment would appear twice. Each evening, add them to the album "Trip – temporary". Delete them all once the Edits are uploaded.</li>
+  <li><strong>One clock.</strong> Set the camera's date, time and time zone to match the phones before each trip, and when you change time zone.</li>
+</ol>
+
+<h2>Keep the laptop from filling up</h2>
+<p>Do this for a month or a year at a time, once you've finished with its photos. There's nothing to move.</p>
+<ol>
+  <li>Check that OneDrive has synced the folder, and copy it to an external drive. Otherwise OneDrive holds the only copy.</li>
+  <li>In Finder, Control-click the folder → <strong>Free Up Space</strong>. The files stay in OneDrive but leave the laptop. They remain visible in Lightroom Classic.</li>
+  <li>To export them at full quality later: Control-click → <strong>Always Keep on This Device</strong>, and wait for the download.</li>
+</ol>
+<p><strong>Don't use Delete to save space:</strong> that can remove the files from OneDrive too.</p>
+
+<h2>Look after the catalog</h2>
+<ul>
+  <li>The catalog holds your selections and edits. Keep it on the laptop itself, outside OneDrive, and let Lightroom Classic's catalog backups go to OneDrive.</li>
+  <li>Move or rename photos and folders only inside Lightroom Classic, not in Finder. Otherwise it loses track of them.</li>
+  <li>Use Lightroom Classic only, not the newer Lightroom app next to it: they don't share a library.</li>
+</ul>
 
 <div class="callout">
   <span class="label">Check once</span>
-  <p>After your first Edit, check that Google Photos puts it at the right moment in your timeline. Whether Lightroom or darktable keep the capture time on export couldn't be confirmed from their documentation in this course. Also check that face recognition works for your account (Google Photos → Search → a row of faces; Wikipedia notes it is only available in some countries), and that an uploaded Edit keeps its full resolution.</p>
+  <p>Run one weekend from both phones and the camera through the whole flow before the trip, and check that:</p>
+  <ul>
+    <li>the downloaded phone photos are the original files (usually HEIC), and include the second iPhone's;</li>
+    <li>after importing the Dump, the files are renamed, in the right month folder, and gone from the Dump;</li>
+    <li>capture times are right in the Darkroom, and an uploaded Edit lands at the right moment in the timeline at full resolution;</li>
+    <li>camera JPEGs sent to the phone keep their capture time, and what deleting them in Google Photos does on the iPhone;</li>
+    <li>a full trip downloads in one go. If not, use one download album per few days, or import from the iPhones by cable;</li>
+    <li>face recognition works for your account (it's only available in some countries).</li>
+  </ul>
 </div>
 
-<p>Original, Archive, Darkroom, Edit, Outbox and Library are defined in the course glossary (GLOSSARY.md).</p>
+<p>Original, Archive, Dump, Phone copy, Darkroom, Edit, Outbox, Library and Best-of album are defined in the course glossary (GLOSSARY.md).</p>
 
 <hr>
 <h2>Sources</h2>
 <ol class="sources">
   <li><a href="https://cam.start.canon/en/C004/manual/html/UG-06_Network_0040.html">Canon EOS R6 manual: Connecting to a Smartphone</a>: sending images to a phone with Camera Connect.</li>
   <li><a href="https://en.wikipedia.org/wiki/Google_Photos">Wikipedia: Google Photos</a>: face grouping (availability varies by country).</li>
+  <li><a href="https://support.google.com/photos/answer/7378858?hl=en">Google Photos Help: Set up partner sharing</a>: saving a partner's photos to your own account.</li>
+  <li><a href="https://support.google.com/photos/answer/7652919?hl=en">Google Photos Help: Download photos or videos</a>: downloading on a computer.</li>
+  <li><a href="https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-mac">Microsoft: OneDrive Files On-Demand</a>: "Free Up Space" and "Always Keep on This Device".</li>
+  <li><a href="https://helpx.adobe.com/lightroom-classic/desktop/import-photos/importing-photos-lightroom-basic-workflow.html">Adobe: Import photos into Lightroom Classic</a>: import from a card, camera or connected iPhone.</li>
+  <li><a href="https://helpx.adobe.com/lightroom-classic/help/photo-video-import-options.html">Adobe: Import options in Lightroom Classic</a>: Copy, Move and Add, renaming, and organizing by date.</li>
+  <li><a href="https://helpx.adobe.com/lightroom-classic/desktop/viewing-photos/lightroom-smart-previews.html">Adobe: Smart Previews</a>: editing when the original file isn't available.</li>
 </ol>
 
 <nav class="lesson-nav">
