@@ -61,15 +61,19 @@ The file as the camera or phone first wrote it (RAW, in-camera JPEG, or phone HE
 _Avoid_: source, master, raw (for non-RAW originals)
 
 **Archive**:
-The cloud folder the Darkroom works from: a folder per year, then per trip or event. It permanently holds all camera Originals, plus Phone copies for trips and events.
-_Avoid_: backup, storage, dump, "archive" for hiding a photo in Google Photos
+The cloud folder the Darkroom works from (`Originals` on OneDrive), with a folder per year, then per month. A trip is a collection in the Darkroom, not a folder. It permanently holds all camera Originals, plus Phone copies for trips and events.
+_Avoid_: backup, storage, Dump (that's the folder before import), "archive" for hiding a photo in Google Photos
+
+**Dump**:
+The folder where downloaded phone photos wait to be imported. The import moves them into the Archive and renames them, so the Dump is empty afterwards. Memory cards skip it.
+_Avoid_: inbox, import folder, Archive
 
 **Phone copy**:
-A phone photo downloaded from the Library into the Archive so it can be selected and edited alongside the camera photos of the same trip or event. The phone's own photo stays in the Library, so rejected Phone copies can be deleted.
+A phone photo downloaded from the Library and imported into the Archive (via the Dump) so it can be selected and edited alongside the camera photos of the same trip or event. The phone's own photo stays in the Library, so rejected Phone copies can be deleted.
 _Avoid_: import, duplicate, Original (that stays in the Library)
 
 **Darkroom**:
-The desktop photo program (Lightroom or darktable) where photos are selected and edited, from camera and phones alike. It reads only from the Archive.
+The desktop photo program where photos are selected and edited, from camera and phones alike. It reads only from the Archive. In this course it's Lightroom Classic, not the newer cloud-based Lightroom.
 _Avoid_: editor (ambiguous with in-app phone editing), catalog
 
 **Edit**:
